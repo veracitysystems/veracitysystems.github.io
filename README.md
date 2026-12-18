@@ -4,7 +4,7 @@ The website of Veracity Systems, a one-person software studio. It is plain stati
 
 - `index.html`: the page
 - `style.css`: styles (follows the system light/dark setting)
-- `favicon.svg`: logo and favicon
+- `logo.png`, `favicon.png`, `apple-touch-icon.png`: logo and icons (navy `#11202d`, green `#13d762`)
 - `og.png`: social preview image (1200×630)
 
 To preview it locally, run `npx serve .` (or open `index.html`). GitHub Pages serves the `master` branch root.
