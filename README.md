@@ -1,0 +1,10 @@
+# veracitysystems.github.io
+
+The website of Veracity Systems, a one-person software studio. It is plain static HTML and CSS with no build step.
+
+- `index.html`: the page
+- `style.css`: styles (follows the system light/dark setting)
+- `favicon.svg`: logo and favicon
+- `og.png`: social preview image (1200×630)
+
+To preview it locally, run `npx serve .` (or open `index.html`). GitHub Pages serves the `master` branch root.
