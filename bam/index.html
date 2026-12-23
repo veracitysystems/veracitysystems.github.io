@@ -6,24 +6,235 @@
     <title>Test BAM! · Veracity Systems</title>
     <meta name="description" content="Try new versions of the BAM! drum kit app for Android before everyone else." />
     <link rel="canonical" href="https://veracitysystems.github.io/bam/" />
+
+    <meta property="og:url" content="https://veracitysystems.github.io/bam/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Test BAM!" />
+    <meta property="og:description" content="Big Audio Machine, a drum kit for Android. Testers wanted. No talent required." />
+    <meta property="og:image" content="https://veracitysystems.github.io/bam/feature-graphic.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
     <link rel="icon" type="image/png" href="../favicon.png" />
-    <meta name="theme-color" content="#11202d" />
-    <link rel="stylesheet" href="../style.css" />
+    <meta name="theme-color" content="#ff8a1f" />
+    <style>
+      @font-face { font-family: Bangers; src: url(bangers.woff2) format("woff2"); }
+      @font-face { font-family: Lucky; src: url(luckiest_guy.woff2) format("woff2"); }
+
+      * { box-sizing: border-box; }
+      body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; margin: 0; background: #1f2766; color: #111114; font: 700 17px/1.35 system-ui, Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+      h1, p, ol { margin: 0; padding: 0; font-weight: inherit; }
+      ol { list-style: none; }
+      a { color: inherit; }
+
+      main {
+        --c: 64% 48%;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        display: grid;
+        align-items: center;
+        flex: 1;
+        background: repeating-conic-gradient(at var(--c), #ffb238 0 10deg, #ff8a1f 10deg 20deg);
+      }
+      .cover {
+        display: grid;
+        grid-template: "logo kit" auto "signup kit" auto / 410px 1fr;
+        column-gap: 36px;
+        align-content: center;
+        width: 100%;
+        max-width: 1260px;
+        margin: auto;
+        padding: 26px 28px 36px;
+      }
+      .logo {
+        grid-area: logo;
+        position: relative;
+        z-index: 1;
+        font: 400 250px/.9 Bangers;
+        white-space: nowrap;
+        color: #ffc21a;
+        -webkit-text-stroke: .055em #1f2766;
+        paint-order: stroke fill;
+        text-shadow: .05em .05em 0 #1f2766;
+        transform: rotate(-5deg);
+      }
+      .signup { grid-area: signup; padding-top: 24px; }
+      .what { font: 400 25px/1.2 Lucky; color: #fff; -webkit-text-stroke: 7px #1f2766; paint-order: stroke fill; text-wrap: balance; }
+      .wanted { font: 400 20px/1.2 Lucky; margin-top: 10px; }
+      .wanted span { white-space: nowrap; }
+      .same { margin: 4px 0 16px; }
+
+      .kit { grid-area: kit; align-self: center; width: 100%; overflow: visible; margin-top: 50px; font-weight: 400; transform: rotate(2deg); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+      .balloon { transform: translate(80px, 0) scale(.9); pointer-events: none; }
+      .played .balloon { display: none; }
+      .pow { opacity: 0; pointer-events: none; transform: scale(1.2); }
+
+      .steps { display: grid; gap: 21px; }
+      .steps a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 72px;
+        padding: 9px 14px 9px 11px;
+        font: 400 24px/1 Lucky;
+        white-space: nowrap;
+        text-decoration: none;
+        background: #ffd23f;
+        border: 5px solid #111114;
+        border-radius: 18px;
+        box-shadow: 6px 6px 0 #111114;
+        transition: transform .08s, box-shadow .08s;
+      }
+      .steps span { flex: 1; padding-top: 5px; }
+      .steps i { display: none; font: 700 14px/1 system-ui, Roboto, sans-serif; color: #6b6255; }
+      .steps li + li a { background: #fff8e6; }
+      .steps a:hover { filter: brightness(1.05); }
+      .steps a:active { transform: translate(5px, 5px); box-shadow: 1px 1px 0 #111114; }
+      .steps a:focus-visible { outline: 4px solid #1f2766; outline-offset: 4px; }
+      .badge { font-weight: 400; flex: none; width: 50px; height: 50px; }
+      b.badge { width: 46px; height: 46px; border-radius: 50%; font-weight: 400; line-height: 51px; text-align: center; color: #fff; background: #c42a26; }
+
+      .joined li:first-child a { background: #fff8e6; }
+      .joined li:first-child .badge { filter: grayscale(1) opacity(.55); }
+      .joined li:first-child i { display: block; }
+      .joined li + li a { background: #ffd23f; }
+
+      footer { padding: 24px 20px; font-size: 14px; font-weight: 500; line-height: 1.6; text-align: center; color: #fff; }
+
+      @media (max-width: 900px) {
+        main { --c: 50% 36%; }
+        .cover { display: block; max-width: 560px; padding: 18px 20px 32px; text-align: center; }
+        .logo { font-size: min(40vw, 210px); }
+        .kit { display: block; width: 108%; margin: 4px -4% -8px; transform: none; }
+        .balloon { transform: translate(80px, -6px) scale(.9); }
+        .pow { transform: scale(1.45); }
+        .pow[data-pow=kick] { transform: translateY(-26px) scale(1.22); }
+        .signup { padding-top: 4px; }
+        .what { font-size: 23px; }
+        .wanted { font-size: 18px; margin-top: 6px; }
+        .same { font-size: 16px; margin: 2px 0 12px; }
+        .steps { gap: 19px; text-align: left; }
+        .steps a { font-size: min(6vw, 25px); }
+        footer { padding: 16px 20px; }
+      }
+      @media (min-width: 600px) and (max-width: 900px) { .cover { padding-top: 40px; } }
+      @media (max-width: 480px) { footer span { display: block; } }
+      @media (max-width: 379px) {
+        .steps a { gap: 9px; font-size: 5.8vw; }
+        .badge { width: 42px; height: 42px; }
+        .wanted { font-size: 16.5px; }
+        .same { font-size: 14px; }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .piece.hit .body { animation: squash .2s; }
+        .joined li + li a { animation: pulse .5s .4s 3; }
+      }
+      .pow.hit { animation: pow .6s; }
+      @keyframes squash { 35% { transform: scale(.92); } }
+      @keyframes pow { 0%, 75% { opacity: 1; } }
+      @keyframes pulse { 50% { transform: scale(1.03); } }
+    </style>
   </head>
 
   <body>
-    <main class="wrap doc">
-      <p><a href="../">← Veracity Systems</a></p>
-      <h1>Test BAM!</h1>
-      <p>BAM! is a drum kit app for Android. To try new versions before everyone else, use the same Google account for
-        both steps:</p>
-      <ol>
-        <li><a href="https://groups.google.com/g/veracity-systems">Join the testers group</a></li>
-        <li><a href="https://play.google.com/apps/testing/dev.veracitysystems.bam">Become a tester and get BAM! on Google Play</a></li>
-      </ol>
-      <p>Questions or feedback: <a href="mailto:veracity.systems.2014@gmail.com">veracity.systems.2014@gmail.com</a>.</p>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="brz" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="#f0cb6c"/><stop offset=".55" stop-color="#e0b24e"/><stop offset="1" stop-color="#a87b2a"/></radialGradient>
+<radialGradient id="bell" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="#ffe9a6"/><stop offset=".45" stop-color="#d9a941"/><stop offset="1" stop-color="#7d5a1c"/></radialGradient>
+<linearGradient id="chr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".45" stop-color="#aeb3bd"/><stop offset=".6" stop-color="#e6e9ee"/><stop offset="1" stop-color="#6e7480"/></linearGradient>
+<linearGradient id="shl"><stop offset="0" stop-color="#7d1b18"/><stop offset=".25" stop-color="#c42a26"/><stop offset=".4" stop-color="#e2685e"/><stop offset=".52" stop-color="#c42a26"/><stop offset="1" stop-color="#6f1715"/></linearGradient>
+<pattern id="dot" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="3" cy="3" r="1.5" fill="#5a3a20" opacity=".3"/></pattern>
+<path id="arc" d="M-72 0A72 72 0 0 0 72 0"/><path id="arcs" d="M-78 0A78 78 0 0 0 78 0"/></defs></svg>
+    <main>
+      <div class="cover">
+        <h1 class="logo">BAM!</h1>
+        <svg class="kit" viewBox="-30 30 1680 1060" aria-hidden="true">
+<g class="piece" data-piece="kick" transform="translate(800 610) scale(1.72)"><g class="body"><g><path d="M-52 96h104l-8 66q-1 9-10 9h-68q-9 0-10-9z" transform="translate(7 7)" fill="#111114" stroke="#111114" stroke-width="6"/><path d="M-52 96h104l-8 66q-1 9-10 9h-68q-9 0-10-9z" fill="#4a4d55" stroke="#111114" stroke-width="6"/><path d="M-40 112h80M-39 126h78M-37 140h74M-36 154h72" stroke="#2a2a30" stroke-width="4"/>
+<rect x="-86" y="-81" width="186" height="186" rx="6" fill="#111114"/><rect x="-89.500" y="84.500" width="193" height="20" rx="6" fill="#111114"/><rect x="-90" y="-85" width="180" height="180" rx="5" fill="url(#shl)" stroke="#111114" stroke-width="6"/><rect x="-94" y="80" width="188" height="15" rx="4" fill="url(#chr)" stroke="#111114" stroke-width="5"/>
+<circle cx="5" cy="117" r="18" fill="#111114"/><circle cy="112" r="16" fill="#fff8e6" stroke="#111114" stroke-width="5"/><text y="68" font-family="Lucky" font-size="34" text-anchor="middle" fill="#fff8e6" stroke="#111114" stroke-width="8" stroke-linejoin="round" paint-order="stroke">KICK</text></g></g></g>
+<g class="piece" data-piece="floor" transform="translate(1112 790) scale(1.78)"><g class="body"><circle cx="7" cy="7" r="103" fill="#111114"/><circle cx="88.3" cy="51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="0.0" cy="102.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="-88.3" cy="51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="-88.3" cy="-51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="-0.0" cy="-102.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="88.3" cy="-51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle r="100" fill="url(#chr)" stroke="#111114" stroke-width="5"/><circle r="89" fill="#fff8e6" stroke="#111114" stroke-width="3.5"/><path d="M70 -52A87 87 0 0 1 -52 70A110 110 0 0 0 70 -52Z" fill="url(#dot)"/><path d="M-73 -22A76 76 0 0 1 -38 -66" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><text font-family="Lucky" font-size="24" text-anchor="middle" letter-spacing="1" stroke-linejoin="round" paint-order="stroke" transform="translate(2.5 2.5)" fill="#111114" stroke="#111114" stroke-width="5"><textPath href="#arcs" startOffset="50%">FLOOR TOM</textPath></text><text font-family="Lucky" font-size="24" text-anchor="middle" letter-spacing="1" stroke-linejoin="round" paint-order="stroke" fill="#d8392b" stroke="#111114" stroke-width="4.6"><textPath href="#arcs" startOffset="50%">FLOOR TOM</textPath></text></g></g>
+<g class="piece" data-piece="snare" transform="translate(488 790) scale(1.68)"><g class="body"><circle cx="7" cy="7" r="103" fill="#111114"/><circle cx="88.3" cy="51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="0.0" cy="102.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="-88.3" cy="51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="-88.3" cy="-51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="-0.0" cy="-102.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="88.3" cy="-51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle r="100" fill="url(#chr)" stroke="#111114" stroke-width="5"/><circle r="89" fill="#fff8e6" stroke="#111114" stroke-width="3.5"/><path d="M70 -52A87 87 0 0 1 -52 70A110 110 0 0 0 70 -52Z" fill="url(#dot)"/><path d="M-73 -22A76 76 0 0 1 -38 -66" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><text font-family="Lucky" font-size="30" text-anchor="middle" letter-spacing="1" stroke-linejoin="round" paint-order="stroke" transform="translate(2.5 2.5)" fill="#111114" stroke="#111114" stroke-width="5"><textPath href="#arcs" startOffset="50%">SNARE</textPath></text><text font-family="Lucky" font-size="30" text-anchor="middle" letter-spacing="1" stroke-linejoin="round" paint-order="stroke" fill="#d8392b" stroke="#111114" stroke-width="4.6"><textPath href="#arcs" startOffset="50%">SNARE</textPath></text></g></g>
+<g class="piece" data-piece="tom1" transform="translate(488 470) scale(1.6)"><g class="body"><circle cx="7" cy="7" r="103" fill="#111114"/><circle cx="88.3" cy="51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="0.0" cy="102.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="-88.3" cy="51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="-88.3" cy="-51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="-0.0" cy="-102.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="88.3" cy="-51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle r="100" fill="url(#chr)" stroke="#111114" stroke-width="5"/><circle r="89" fill="#fff8e6" stroke="#111114" stroke-width="3.5"/><path d="M70 -52A87 87 0 0 1 -52 70A110 110 0 0 0 70 -52Z" fill="url(#dot)"/><path d="M-73 -22A76 76 0 0 1 -38 -66" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><text font-family="Lucky" font-size="30" text-anchor="middle" letter-spacing="1" stroke-linejoin="round" paint-order="stroke" transform="translate(2.5 2.5)" fill="#111114" stroke="#111114" stroke-width="5"><textPath href="#arcs" startOffset="50%">TOM 1</textPath></text><text font-family="Lucky" font-size="30" text-anchor="middle" letter-spacing="1" stroke-linejoin="round" paint-order="stroke" fill="#d8392b" stroke="#111114" stroke-width="4.6"><textPath href="#arcs" startOffset="50%">TOM 1</textPath></text></g></g>
+<g class="piece" data-piece="tom3" transform="translate(1118 470) scale(1.6)"><g class="body"><circle cx="7" cy="7" r="103" fill="#111114"/><circle cx="88.3" cy="51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="0.0" cy="102.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="-88.3" cy="51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="-88.3" cy="-51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="-0.0" cy="-102.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="88.3" cy="-51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle r="100" fill="url(#chr)" stroke="#111114" stroke-width="5"/><circle r="89" fill="#fff8e6" stroke="#111114" stroke-width="3.5"/><path d="M70 -52A87 87 0 0 1 -52 70A110 110 0 0 0 70 -52Z" fill="url(#dot)"/><path d="M-73 -22A76 76 0 0 1 -38 -66" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><text font-family="Lucky" font-size="30" text-anchor="middle" letter-spacing="1" stroke-linejoin="round" paint-order="stroke" transform="translate(2.5 2.5)" fill="#111114" stroke="#111114" stroke-width="5"><textPath href="#arcs" startOffset="50%">TOM 3</textPath></text><text font-family="Lucky" font-size="30" text-anchor="middle" letter-spacing="1" stroke-linejoin="round" paint-order="stroke" fill="#d8392b" stroke="#111114" stroke-width="4.6"><textPath href="#arcs" startOffset="50%">TOM 3</textPath></text></g></g>
+<g class="piece" data-piece="tom2" transform="translate(800 370) scale(1.6)"><g class="body"><circle cx="7" cy="7" r="103" fill="#111114"/><circle cx="88.3" cy="51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="0.0" cy="102.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="-88.3" cy="51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="-88.3" cy="-51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="-0.0" cy="-102.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="88.3" cy="-51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle r="100" fill="url(#chr)" stroke="#111114" stroke-width="5"/><circle r="89" fill="#fff8e6" stroke="#111114" stroke-width="3.5"/><path d="M70 -52A87 87 0 0 1 -52 70A110 110 0 0 0 70 -52Z" fill="url(#dot)"/><path d="M-73 -22A76 76 0 0 1 -38 -66" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><text font-family="Lucky" font-size="30" text-anchor="middle" letter-spacing="1" stroke-linejoin="round" paint-order="stroke" transform="translate(2.5 2.5)" fill="#111114" stroke="#111114" stroke-width="5"><textPath href="#arcs" startOffset="50%">TOM 2</textPath></text><text font-family="Lucky" font-size="30" text-anchor="middle" letter-spacing="1" stroke-linejoin="round" paint-order="stroke" fill="#d8392b" stroke="#111114" stroke-width="4.6"><textPath href="#arcs" startOffset="50%">TOM 2</textPath></text></g></g>
+<g class="piece" data-piece="crash1" transform="translate(345 240) scale(1.72)"><g class="body"><circle cx="7" cy="7" r="102" fill="#111114"/><circle r="100" fill="url(#brz)" stroke="#111114" stroke-width="5"/><circle r="32" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="38" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="44" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="50" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="56" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="62" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="68" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="74" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="80" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="86" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="92" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><path d="M0 0L48.5 -84.0A97 97 0 0 1 78.5 -57.0Z" fill="#fff4c8" opacity=".17"/><path d="M0 0L-48.5 84.0A97 97 0 0 1 -78.5 57.0Z" fill="#fff4c8" opacity=".17"/><path d="M0 0L91.2 33.2A97 97 0 0 1 69.8 67.4Z" fill="#fff4c8" opacity=".17"/><path d="M0 0L-91.2 -33.2A97 97 0 0 1 -69.8 -67.4Z" fill="#fff4c8" opacity=".17"/><circle r="23" fill="url(#bell)" stroke="#7d5a1c" stroke-width="1.5"/><circle r="5" fill="#9aa0aa" stroke="#111114" stroke-width="3"/><text font-family="Lucky" font-size="30" text-anchor="middle" letter-spacing="1" stroke-linejoin="round" paint-order="stroke" transform="translate(2.5 2.5)" fill="#c42a26" stroke="#c42a26" stroke-width="5"><textPath href="#arcs" startOffset="50%">CRASH 1</textPath></text><text font-family="Lucky" font-size="30" text-anchor="middle" letter-spacing="1" stroke-linejoin="round" paint-order="stroke" fill="#fff8e6" stroke="#111114" stroke-width="4.6"><textPath href="#arcs" startOffset="50%">CRASH 1</textPath></text></g></g>
+<g class="piece" data-piece="crash2" transform="translate(1280 275) scale(1.72)"><g class="body"><circle cx="7" cy="7" r="102" fill="#111114"/><circle r="100" fill="url(#brz)" stroke="#111114" stroke-width="5"/><circle r="32" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="38" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="44" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="50" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="56" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="62" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="68" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="74" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="80" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="86" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="92" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><path d="M0 0L48.5 -84.0A97 97 0 0 1 78.5 -57.0Z" fill="#fff4c8" opacity=".17"/><path d="M0 0L-48.5 84.0A97 97 0 0 1 -78.5 57.0Z" fill="#fff4c8" opacity=".17"/><path d="M0 0L91.2 33.2A97 97 0 0 1 69.8 67.4Z" fill="#fff4c8" opacity=".17"/><path d="M0 0L-91.2 -33.2A97 97 0 0 1 -69.8 -67.4Z" fill="#fff4c8" opacity=".17"/><circle r="23" fill="url(#bell)" stroke="#7d5a1c" stroke-width="1.5"/><circle r="5" fill="#9aa0aa" stroke="#111114" stroke-width="3"/><text font-family="Lucky" font-size="30" text-anchor="middle" letter-spacing="1" stroke-linejoin="round" paint-order="stroke" transform="translate(2.5 2.5)" fill="#c42a26" stroke="#c42a26" stroke-width="5"><textPath href="#arcs" startOffset="50%">CRASH 2</textPath></text><text font-family="Lucky" font-size="30" text-anchor="middle" letter-spacing="1" stroke-linejoin="round" paint-order="stroke" fill="#fff8e6" stroke="#111114" stroke-width="4.6"><textPath href="#arcs" startOffset="50%">CRASH 2</textPath></text></g></g>
+<g class="piece" data-piece="hat" transform="translate(150 690) scale(1.62)"><g class="body"><circle cx="7" cy="7" r="102" fill="#111114"/><circle r="100" fill="url(#brz)" stroke="#111114" stroke-width="5"/><circle r="32" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="38" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="44" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="50" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="56" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="62" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="68" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="74" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="80" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="86" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="92" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><path d="M0 0L48.5 -84.0A97 97 0 0 1 78.5 -57.0Z" fill="#fff4c8" opacity=".17"/><path d="M0 0L-48.5 84.0A97 97 0 0 1 -78.5 57.0Z" fill="#fff4c8" opacity=".17"/><path d="M0 0L91.2 33.2A97 97 0 0 1 69.8 67.4Z" fill="#fff4c8" opacity=".17"/><path d="M0 0L-91.2 -33.2A97 97 0 0 1 -69.8 -67.4Z" fill="#fff4c8" opacity=".17"/><circle r="23" fill="url(#bell)" stroke="#7d5a1c" stroke-width="1.5"/><circle r="5" fill="#9aa0aa" stroke="#111114" stroke-width="3"/><text font-family="Lucky" font-size="30" text-anchor="middle" letter-spacing="1" stroke-linejoin="round" paint-order="stroke" transform="translate(2.5 2.5)" fill="#c42a26" stroke="#c42a26" stroke-width="5"><textPath href="#arcs" startOffset="50%">HI-HAT</textPath></text><text font-family="Lucky" font-size="30" text-anchor="middle" letter-spacing="1" stroke-linejoin="round" paint-order="stroke" fill="#fff8e6" stroke="#111114" stroke-width="4.6"><textPath href="#arcs" startOffset="50%">HI-HAT</textPath></text></g></g>
+<g class="piece" data-piece="ride" transform="translate(1420 680) scale(1.95)"><g class="body"><circle cx="7" cy="7" r="102" fill="#111114"/><circle r="100" fill="url(#brz)" stroke="#111114" stroke-width="5"/><circle r="32" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="38" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="44" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="50" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="56" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="62" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="68" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="74" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="80" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="86" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="92" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><path d="M0 0L48.5 -84.0A97 97 0 0 1 78.5 -57.0Z" fill="#fff4c8" opacity=".17"/><path d="M0 0L-48.5 84.0A97 97 0 0 1 -78.5 57.0Z" fill="#fff4c8" opacity=".17"/><path d="M0 0L91.2 33.2A97 97 0 0 1 69.8 67.4Z" fill="#fff4c8" opacity=".17"/><path d="M0 0L-91.2 -33.2A97 97 0 0 1 -69.8 -67.4Z" fill="#fff4c8" opacity=".17"/><circle r="23" fill="url(#bell)" stroke="#7d5a1c" stroke-width="1.5"/><circle r="5" fill="#9aa0aa" stroke="#111114" stroke-width="3"/><text font-family="Lucky" font-size="30" text-anchor="middle" letter-spacing="1" stroke-linejoin="round" paint-order="stroke" transform="translate(2.5 2.5)" fill="#c42a26" stroke="#c42a26" stroke-width="5"><textPath href="#arcs" startOffset="50%">RIDE</textPath></text><text font-family="Lucky" font-size="30" text-anchor="middle" letter-spacing="1" stroke-linejoin="round" paint-order="stroke" fill="#fff8e6" stroke="#111114" stroke-width="4.6"><textPath href="#arcs" startOffset="50%">RIDE</textPath></text></g></g>
+<g class="balloon"><path d="M640 40h320q34 0 34 34v148q0 34-34 34H850l-46 62-14-62H640q-34 0-34-34V74q0-34 34-34z" transform="translate(10 10)" fill="#111114"/><path d="M640 40h320q34 0 34 34v148q0 34-34 34H850l-46 62-14-62H640q-34 0-34-34V74q0-34 34-34z" fill="#fff" stroke="#111114" stroke-width="10" stroke-linejoin="round"/><g font-family="Bangers" font-size="100" text-anchor="middle" letter-spacing="1"><text x="800" y="138">Go on,</text><text x="800" y="233">hit me!</text></g></g>
+<g transform="translate(800 610)"><g class="pow" data-pow="kick"><g transform="rotate(-5)"><polygon points="94.3,0.0 69.9,11.4 88.4,30.6 53.9,31.5 54.9,52.5 25.5,44.4 12.2,66.1 -8.7,47.2 -35.9,62.5 -40.9,39.1 -68.2,39.9 -63.8,22.1 -87.6,14.3 -72.0,-0.0 -102.0,-16.6 -63.8,-22.1 -70.9,-41.4 -40.9,-39.1 -33.4,-58.1 -8.7,-47.2 13.0,-70.7 25.5,-44.4 55.9,-53.5 53.9,-31.5 93.0,-32.2 69.9,-11.4" transform="translate(5 5)" fill="#111114"/><polygon points="94.3,0.0 69.9,11.4 88.4,30.6 53.9,31.5 54.9,52.5 25.5,44.4 12.2,66.1 -8.7,47.2 -35.9,62.5 -40.9,39.1 -68.2,39.9 -63.8,22.1 -87.6,14.3 -72.0,-0.0 -102.0,-16.6 -63.8,-22.1 -70.9,-41.4 -40.9,-39.1 -33.4,-58.1 -8.7,-47.2 13.0,-70.7 25.5,-44.4 55.9,-53.5 53.9,-31.5 93.0,-32.2 69.9,-11.4" fill="#ffd23f" stroke="#111114" stroke-width="4" stroke-linejoin="round"/><text y="16.099999999999998" font-family="Bangers" font-size="46" text-anchor="middle" fill="#fff" stroke="#111114" stroke-width="9" stroke-linejoin="round" paint-order="stroke">BOOM!</text></g></g></g>
+<g transform="translate(1112 695)"><g class="pow" data-pow="floor"><g transform="rotate(-5)"><polygon points="94.3,0.0 69.9,11.4 88.4,30.6 53.9,31.5 54.9,52.5 25.5,44.4 12.2,66.1 -8.7,47.2 -35.9,62.5 -40.9,39.1 -68.2,39.9 -63.8,22.1 -87.6,14.3 -72.0,-0.0 -102.0,-16.6 -63.8,-22.1 -70.9,-41.4 -40.9,-39.1 -33.4,-58.1 -8.7,-47.2 13.0,-70.7 25.5,-44.4 55.9,-53.5 53.9,-31.5 93.0,-32.2 69.9,-11.4" transform="translate(5 5)" fill="#111114"/><polygon points="94.3,0.0 69.9,11.4 88.4,30.6 53.9,31.5 54.9,52.5 25.5,44.4 12.2,66.1 -8.7,47.2 -35.9,62.5 -40.9,39.1 -68.2,39.9 -63.8,22.1 -87.6,14.3 -72.0,-0.0 -102.0,-16.6 -63.8,-22.1 -70.9,-41.4 -40.9,-39.1 -33.4,-58.1 -8.7,-47.2 13.0,-70.7 25.5,-44.4 55.9,-53.5 53.9,-31.5 93.0,-32.2 69.9,-11.4" fill="#ffd23f" stroke="#111114" stroke-width="4" stroke-linejoin="round"/><text y="16.099999999999998" font-family="Bangers" font-size="46" text-anchor="middle" fill="#fff" stroke="#111114" stroke-width="9" stroke-linejoin="round" paint-order="stroke">DOOM!</text></g></g></g>
+<g transform="translate(488 695)"><g class="pow" data-pow="snare"><g transform="rotate(-5)"><polygon points="94.3,0.0 69.9,11.4 88.4,30.6 53.9,31.5 54.9,52.5 25.5,44.4 12.2,66.1 -8.7,47.2 -35.9,62.5 -40.9,39.1 -68.2,39.9 -63.8,22.1 -87.6,14.3 -72.0,-0.0 -102.0,-16.6 -63.8,-22.1 -70.9,-41.4 -40.9,-39.1 -33.4,-58.1 -8.7,-47.2 13.0,-70.7 25.5,-44.4 55.9,-53.5 53.9,-31.5 93.0,-32.2 69.9,-11.4" transform="translate(5 5)" fill="#111114"/><polygon points="94.3,0.0 69.9,11.4 88.4,30.6 53.9,31.5 54.9,52.5 25.5,44.4 12.2,66.1 -8.7,47.2 -35.9,62.5 -40.9,39.1 -68.2,39.9 -63.8,22.1 -87.6,14.3 -72.0,-0.0 -102.0,-16.6 -63.8,-22.1 -70.9,-41.4 -40.9,-39.1 -33.4,-58.1 -8.7,-47.2 13.0,-70.7 25.5,-44.4 55.9,-53.5 53.9,-31.5 93.0,-32.2 69.9,-11.4" fill="#ffd23f" stroke="#111114" stroke-width="4" stroke-linejoin="round"/><text y="16.099999999999998" font-family="Bangers" font-size="46" text-anchor="middle" fill="#fff" stroke="#111114" stroke-width="9" stroke-linejoin="round" paint-order="stroke">BAP!</text></g></g></g>
+<g transform="translate(488 375)"><g class="pow" data-pow="tom1"><g transform="rotate(-5)"><polygon points="94.3,0.0 69.9,11.4 88.4,30.6 53.9,31.5 54.9,52.5 25.5,44.4 12.2,66.1 -8.7,47.2 -35.9,62.5 -40.9,39.1 -68.2,39.9 -63.8,22.1 -87.6,14.3 -72.0,-0.0 -102.0,-16.6 -63.8,-22.1 -70.9,-41.4 -40.9,-39.1 -33.4,-58.1 -8.7,-47.2 13.0,-70.7 25.5,-44.4 55.9,-53.5 53.9,-31.5 93.0,-32.2 69.9,-11.4" transform="translate(5 5)" fill="#111114"/><polygon points="94.3,0.0 69.9,11.4 88.4,30.6 53.9,31.5 54.9,52.5 25.5,44.4 12.2,66.1 -8.7,47.2 -35.9,62.5 -40.9,39.1 -68.2,39.9 -63.8,22.1 -87.6,14.3 -72.0,-0.0 -102.0,-16.6 -63.8,-22.1 -70.9,-41.4 -40.9,-39.1 -33.4,-58.1 -8.7,-47.2 13.0,-70.7 25.5,-44.4 55.9,-53.5 53.9,-31.5 93.0,-32.2 69.9,-11.4" fill="#ffd23f" stroke="#111114" stroke-width="4" stroke-linejoin="round"/><text y="16.099999999999998" font-family="Bangers" font-size="46" text-anchor="middle" fill="#fff" stroke="#111114" stroke-width="9" stroke-linejoin="round" paint-order="stroke">TOK!</text></g></g></g>
+<g transform="translate(1118 375)"><g class="pow" data-pow="tom3"><g transform="rotate(-5)"><polygon points="94.3,0.0 69.9,11.4 88.4,30.6 53.9,31.5 54.9,52.5 25.5,44.4 12.2,66.1 -8.7,47.2 -35.9,62.5 -40.9,39.1 -68.2,39.9 -63.8,22.1 -87.6,14.3 -72.0,-0.0 -102.0,-16.6 -63.8,-22.1 -70.9,-41.4 -40.9,-39.1 -33.4,-58.1 -8.7,-47.2 13.0,-70.7 25.5,-44.4 55.9,-53.5 53.9,-31.5 93.0,-32.2 69.9,-11.4" transform="translate(5 5)" fill="#111114"/><polygon points="94.3,0.0 69.9,11.4 88.4,30.6 53.9,31.5 54.9,52.5 25.5,44.4 12.2,66.1 -8.7,47.2 -35.9,62.5 -40.9,39.1 -68.2,39.9 -63.8,22.1 -87.6,14.3 -72.0,-0.0 -102.0,-16.6 -63.8,-22.1 -70.9,-41.4 -40.9,-39.1 -33.4,-58.1 -8.7,-47.2 13.0,-70.7 25.5,-44.4 55.9,-53.5 53.9,-31.5 93.0,-32.2 69.9,-11.4" fill="#ffd23f" stroke="#111114" stroke-width="4" stroke-linejoin="round"/><text y="16.099999999999998" font-family="Bangers" font-size="46" text-anchor="middle" fill="#fff" stroke="#111114" stroke-width="9" stroke-linejoin="round" paint-order="stroke">DUM!</text></g></g></g>
+<g transform="translate(800 275)"><g class="pow" data-pow="tom2"><g transform="rotate(-5)"><polygon points="94.3,0.0 69.9,11.4 88.4,30.6 53.9,31.5 54.9,52.5 25.5,44.4 12.2,66.1 -8.7,47.2 -35.9,62.5 -40.9,39.1 -68.2,39.9 -63.8,22.1 -87.6,14.3 -72.0,-0.0 -102.0,-16.6 -63.8,-22.1 -70.9,-41.4 -40.9,-39.1 -33.4,-58.1 -8.7,-47.2 13.0,-70.7 25.5,-44.4 55.9,-53.5 53.9,-31.5 93.0,-32.2 69.9,-11.4" transform="translate(5 5)" fill="#111114"/><polygon points="94.3,0.0 69.9,11.4 88.4,30.6 53.9,31.5 54.9,52.5 25.5,44.4 12.2,66.1 -8.7,47.2 -35.9,62.5 -40.9,39.1 -68.2,39.9 -63.8,22.1 -87.6,14.3 -72.0,-0.0 -102.0,-16.6 -63.8,-22.1 -70.9,-41.4 -40.9,-39.1 -33.4,-58.1 -8.7,-47.2 13.0,-70.7 25.5,-44.4 55.9,-53.5 53.9,-31.5 93.0,-32.2 69.9,-11.4" fill="#ffd23f" stroke="#111114" stroke-width="4" stroke-linejoin="round"/><text y="16.099999999999998" font-family="Bangers" font-size="46" text-anchor="middle" fill="#fff" stroke="#111114" stroke-width="9" stroke-linejoin="round" paint-order="stroke">TUM!</text></g></g></g>
+<g transform="translate(345 145)"><g class="pow" data-pow="crash1"><g transform="rotate(-5)"><polygon points="94.3,0.0 69.9,11.4 88.4,30.6 53.9,31.5 54.9,52.5 25.5,44.4 12.2,66.1 -8.7,47.2 -35.9,62.5 -40.9,39.1 -68.2,39.9 -63.8,22.1 -87.6,14.3 -72.0,-0.0 -102.0,-16.6 -63.8,-22.1 -70.9,-41.4 -40.9,-39.1 -33.4,-58.1 -8.7,-47.2 13.0,-70.7 25.5,-44.4 55.9,-53.5 53.9,-31.5 93.0,-32.2 69.9,-11.4" transform="translate(5 5)" fill="#111114"/><polygon points="94.3,0.0 69.9,11.4 88.4,30.6 53.9,31.5 54.9,52.5 25.5,44.4 12.2,66.1 -8.7,47.2 -35.9,62.5 -40.9,39.1 -68.2,39.9 -63.8,22.1 -87.6,14.3 -72.0,-0.0 -102.0,-16.6 -63.8,-22.1 -70.9,-41.4 -40.9,-39.1 -33.4,-58.1 -8.7,-47.2 13.0,-70.7 25.5,-44.4 55.9,-53.5 53.9,-31.5 93.0,-32.2 69.9,-11.4" fill="#e5483c" stroke="#111114" stroke-width="4" stroke-linejoin="round"/><text y="16.099999999999998" font-family="Bangers" font-size="46" text-anchor="middle" fill="#fff" stroke="#111114" stroke-width="9" stroke-linejoin="round" paint-order="stroke">KSSH!</text></g></g></g>
+<g transform="translate(1280 180)"><g class="pow" data-pow="crash2"><g transform="rotate(-5)"><polygon points="94.3,0.0 69.9,11.4 88.4,30.6 53.9,31.5 54.9,52.5 25.5,44.4 12.2,66.1 -8.7,47.2 -35.9,62.5 -40.9,39.1 -68.2,39.9 -63.8,22.1 -87.6,14.3 -72.0,-0.0 -102.0,-16.6 -63.8,-22.1 -70.9,-41.4 -40.9,-39.1 -33.4,-58.1 -8.7,-47.2 13.0,-70.7 25.5,-44.4 55.9,-53.5 53.9,-31.5 93.0,-32.2 69.9,-11.4" transform="translate(5 5)" fill="#111114"/><polygon points="94.3,0.0 69.9,11.4 88.4,30.6 53.9,31.5 54.9,52.5 25.5,44.4 12.2,66.1 -8.7,47.2 -35.9,62.5 -40.9,39.1 -68.2,39.9 -63.8,22.1 -87.6,14.3 -72.0,-0.0 -102.0,-16.6 -63.8,-22.1 -70.9,-41.4 -40.9,-39.1 -33.4,-58.1 -8.7,-47.2 13.0,-70.7 25.5,-44.4 55.9,-53.5 53.9,-31.5 93.0,-32.2 69.9,-11.4" fill="#e5483c" stroke="#111114" stroke-width="4" stroke-linejoin="round"/><text y="16.099999999999998" font-family="Bangers" font-size="46" text-anchor="middle" fill="#fff" stroke="#111114" stroke-width="9" stroke-linejoin="round" paint-order="stroke">KSSH!</text></g></g></g>
+<g transform="translate(150 595)"><g class="pow" data-pow="hat"><g transform="rotate(-5)"><polygon points="94.3,0.0 69.9,11.4 88.4,30.6 53.9,31.5 54.9,52.5 25.5,44.4 12.2,66.1 -8.7,47.2 -35.9,62.5 -40.9,39.1 -68.2,39.9 -63.8,22.1 -87.6,14.3 -72.0,-0.0 -102.0,-16.6 -63.8,-22.1 -70.9,-41.4 -40.9,-39.1 -33.4,-58.1 -8.7,-47.2 13.0,-70.7 25.5,-44.4 55.9,-53.5 53.9,-31.5 93.0,-32.2 69.9,-11.4" transform="translate(5 5)" fill="#111114"/><polygon points="94.3,0.0 69.9,11.4 88.4,30.6 53.9,31.5 54.9,52.5 25.5,44.4 12.2,66.1 -8.7,47.2 -35.9,62.5 -40.9,39.1 -68.2,39.9 -63.8,22.1 -87.6,14.3 -72.0,-0.0 -102.0,-16.6 -63.8,-22.1 -70.9,-41.4 -40.9,-39.1 -33.4,-58.1 -8.7,-47.2 13.0,-70.7 25.5,-44.4 55.9,-53.5 53.9,-31.5 93.0,-32.2 69.9,-11.4" fill="#e5483c" stroke="#111114" stroke-width="4" stroke-linejoin="round"/><text y="16.099999999999998" font-family="Bangers" font-size="46" text-anchor="middle" fill="#fff" stroke="#111114" stroke-width="9" stroke-linejoin="round" paint-order="stroke">TSS!</text></g></g></g>
+<g transform="translate(1420 585)"><g class="pow" data-pow="ride"><g transform="rotate(-5)"><polygon points="94.3,0.0 69.9,11.4 88.4,30.6 53.9,31.5 54.9,52.5 25.5,44.4 12.2,66.1 -8.7,47.2 -35.9,62.5 -40.9,39.1 -68.2,39.9 -63.8,22.1 -87.6,14.3 -72.0,-0.0 -102.0,-16.6 -63.8,-22.1 -70.9,-41.4 -40.9,-39.1 -33.4,-58.1 -8.7,-47.2 13.0,-70.7 25.5,-44.4 55.9,-53.5 53.9,-31.5 93.0,-32.2 69.9,-11.4" transform="translate(5 5)" fill="#111114"/><polygon points="94.3,0.0 69.9,11.4 88.4,30.6 53.9,31.5 54.9,52.5 25.5,44.4 12.2,66.1 -8.7,47.2 -35.9,62.5 -40.9,39.1 -68.2,39.9 -63.8,22.1 -87.6,14.3 -72.0,-0.0 -102.0,-16.6 -63.8,-22.1 -70.9,-41.4 -40.9,-39.1 -33.4,-58.1 -8.7,-47.2 13.0,-70.7 25.5,-44.4 55.9,-53.5 53.9,-31.5 93.0,-32.2 69.9,-11.4" fill="#e5483c" stroke="#111114" stroke-width="4" stroke-linejoin="round"/><text y="16.099999999999998" font-family="Bangers" font-size="46" text-anchor="middle" fill="#fff" stroke="#111114" stroke-width="9" stroke-linejoin="round" paint-order="stroke">TING!</text></g></g></g>
+        </svg>
+        <div class="signup">
+          <p class="what">Big Audio Machine<br />Drum kit for Android</p>
+          <p class="wanted">Testers wanted. <span>No talent required.</span></p>
+          <p class="same">Use the same Google account for both steps.</p>
+          <ol class="steps">
+            <li><a data-piece="snare" target="_blank" rel="noopener" href="https://groups.google.com/g/veracity-systems"><svg class="badge" viewBox="-112 -112 226 226" aria-hidden="true"><circle cx="7" cy="7" r="103" fill="#111114"/><circle cx="88.3" cy="51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="0.0" cy="102.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="-88.3" cy="51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="-88.3" cy="-51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="-0.0" cy="-102.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle cx="88.3" cy="-51.0" r="5" fill="#eef2f7" stroke="#111114" stroke-width="3"/><circle r="100" fill="url(#chr)" stroke="#111114" stroke-width="5"/><circle r="89" fill="#fff8e6" stroke="#111114" stroke-width="3.5"/><path d="M70 -52A87 87 0 0 1 -52 70A110 110 0 0 0 70 -52Z" fill="url(#dot)"/><path d="M-73 -22A76 76 0 0 1 -38 -66" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><text y="36" font-family="Lucky" font-size="104" text-anchor="middle" fill="#c42a26" stroke="#111114" stroke-width="0" stroke-linejoin="round" paint-order="stroke">1</text></svg><span>Join the testers</span><i>Opened</i></a></li>
+            <li><a data-piece="crash1" target="_blank" rel="noopener" href="https://play.google.com/apps/testing/dev.veracitysystems.bam"><svg class="badge" viewBox="-112 -112 226 226" aria-hidden="true"><circle cx="7" cy="7" r="102" fill="#111114"/><circle r="100" fill="url(#brz)" stroke="#111114" stroke-width="5"/><circle r="32" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="38" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="44" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="50" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="56" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="62" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="68" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="74" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="80" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="86" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><circle r="92" fill="none" stroke="#8a6420" stroke-width="1" opacity=".45"/><path d="M0 0L48.5 -84.0A97 97 0 0 1 78.5 -57.0Z" fill="#fff4c8" opacity=".17"/><path d="M0 0L-48.5 84.0A97 97 0 0 1 -78.5 57.0Z" fill="#fff4c8" opacity=".17"/><path d="M0 0L91.2 33.2A97 97 0 0 1 69.8 67.4Z" fill="#fff4c8" opacity=".17"/><path d="M0 0L-91.2 -33.2A97 97 0 0 1 -69.8 -67.4Z" fill="#fff4c8" opacity=".17"/><circle r="23" fill="url(#bell)" stroke="#7d5a1c" stroke-width="1.5"/><circle r="5" fill="#9aa0aa" stroke="#111114" stroke-width="3"/><text y="36" font-family="Lucky" font-size="104" text-anchor="middle" fill="#fff8e6" stroke="#111114" stroke-width="18" stroke-linejoin="round" paint-order="stroke">2</text></svg><span>Get it on Google Play</span></a></li>
+          </ol>
+        </div>
+      </div>
     </main>
 
-    <footer>© 2026 Veracity Systems</footer>
+    <footer>
+      <p>Questions or feedback: <a href="mailto:veracity.systems.2014@gmail.com">veracity.systems.2014@gmail.com</a></p>
+      <p>Drum sounds: <a href="https://www.drumgizmo.org">MuldjordKit</a> by Lars Muldjord, <span>shortened, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></p>
+      <p>© 2026 <a href="../">Veracity Systems</a></p>
+    </footer>
+    <script>
+      const kit = document.querySelector('.kit');
+      const steps = document.querySelector('.steps');
+      const audio = new AudioContext({ latencyHint: 'interactive' });
+      const sounds = {};
+
+      for (const { dataset: { piece } } of kit.querySelectorAll('.piece')) {
+        fetch(`snd/${piece}.mp3`)
+          .then(response => response.arrayBuffer())
+          .then(data => audio.decodeAudioData(data))
+          .then(sound => { sounds[piece] = sound; })
+          .catch(() => {});
+      }
+
+      function restart(element) {
+        element.classList.remove('hit');
+        element.getBoundingClientRect();
+        element.classList.add('hit');
+      }
+
+      function hit(piece) {
+        audio.resume();
+        if (sounds[piece]) {
+          const source = new AudioBufferSourceNode(audio, { buffer: sounds[piece] });
+          source.connect(audio.destination);
+          source.start();
+        }
+        restart(kit.querySelector(`[data-piece=${piece}]`));
+        restart(kit.querySelector(`[data-pow=${piece}]`));
+        kit.classList.add('played');
+      }
+
+      kit.addEventListener('pointerdown', event => {
+        const piece = event.target.closest('.piece');
+        if (piece) hit(piece.dataset.piece);
+      });
+      // A touch only counts as permission to play sound once the finger lifts.
+      addEventListener('pointerup', () => audio.resume());
+
+      steps.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        if (!link) return;
+        hit(link.dataset.piece);
+        if (link.dataset.piece === 'snare') steps.classList.add('joined');
+      });
+    </script>
   </body>
 </html>
