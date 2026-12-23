@@ -7,5 +7,6 @@ The website of Veracity Systems, a one-person software studio. It is plain stati
 - `logo.png`, `favicon.png`, `apple-touch-icon.png`: logo and icons (navy `#11202d`, green `#13d762`)
 - `og.png`: social preview image (1200×630)
 - `bam/privacy.html`: privacy policy for the BAM! Android app (linked from its Play listing)
+- `bam/index.html`: how to join the BAM! closed test
 
 To preview it locally, run `npx serve .` (or open `index.html`). GitHub Pages serves the `master` branch root.
