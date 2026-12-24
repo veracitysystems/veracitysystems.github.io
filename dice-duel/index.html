@@ -74,16 +74,22 @@
       .screenshot.first { left: 32px; rotate: -5deg; }
       .screenshot.second { right: 32px; rotate: 5deg; }
 
-      .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; width: 100%; max-width: 800px; margin: auto; text-align: left; }
-      .steps a { display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 6px 18px 6px 10px; font-size: 23px; line-height: 1.1; text-decoration: none; background: linear-gradient(#ffd97a 0 50%, var(--gold) 50%); border: 4px solid var(--ink); border-radius: 18px; box-shadow: 0 8px 0 -1px var(--bronze), 0 8px 0 3px var(--ink); transition: transform .08s, box-shadow .08s; }
-      .steps li + li a { background: #fff; box-shadow: 0 8px 0 -1px #d8c49c, 0 8px 0 3px var(--ink); }
+      .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: 100%; max-width: 800px; margin: auto; text-align: left; }
+      /* The app's DuelButton, in Buttons.kt. The dark side stays where it is when the face goes down. */
+      .steps a { --face: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 72' preserveAspectRatio='none'%3E%3Cpath d='M17,6 395,3.5 383,65.5 5,68z' fill='%234c90f0'/%3E%3Cpath d='M17,6 74,5 44,38z' fill='%238cbcff'/%3E%3Cpath d='M17,6 44,38 5,68z' fill='%233b7cc6'/%3E%3Cpath d='M5,68 44,38 62,67.5z' fill='%232458ae'/%3E%3Cpath d='M338,4 395,3.5 356,34z' fill='%238cbcff'/%3E%3Cpath d='M395,3.5 383,65.5 356,34z' fill='%232458ae'/%3E%3Cpath d='M383,65.5 326,66 356,34z' fill='%231b4283'/%3E%3Cpath d='M17,6L44,38L5,68M74,5L44,38L62,67.5M338,4L356,34L326,66M395,3.5L356,34L383,65.5' fill='none' stroke='%233a2614' stroke-width='2.4' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M17,6 395,3.5 383,65.5 5,68z' fill='none' stroke='%233a2614' stroke-width='7' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); position: relative; isolation: isolate; display: flex; align-items: center; gap: 14px; height: 70px; padding: 0 30px 0 16px; font-size: 21.5px; line-height: 1.2; text-decoration: none; white-space: nowrap; }
+      .steps li + li a { --face: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 72' preserveAspectRatio='none'%3E%3Cpath d='M17,6 395,3.5 383,65.5 5,68z' fill='%23e8544a'/%3E%3Cpath d='M17,6 74,5 44,38z' fill='%23ff8e78'/%3E%3Cpath d='M17,6 44,38 5,68z' fill='%23c94a45'/%3E%3Cpath d='M5,68 44,38 62,67.5z' fill='%23a32a2c'/%3E%3Cpath d='M338,4 395,3.5 356,34z' fill='%23ff8e78'/%3E%3Cpath d='M395,3.5 383,65.5 356,34z' fill='%23a32a2c'/%3E%3Cpath d='M383,65.5 326,66 356,34z' fill='%237a2021'/%3E%3Cpath d='M17,6L44,38L5,68M74,5L44,38L62,67.5M338,4L356,34L326,66M395,3.5L356,34L383,65.5' fill='none' stroke='%233a2614' stroke-width='2.4' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M17,6 395,3.5 383,65.5 5,68z' fill='none' stroke='%233a2614' stroke-width='7' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+      .steps a::before, .steps a::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--face) 0 0 / 100% 100%; }
+      .steps a::before { top: 7px; bottom: -7px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 72' preserveAspectRatio='none'%3E%3Cpath d='M17,6 395,3.5 383,65.5 5,68z' fill='%233a2614' stroke='%233a2614' stroke-width='7' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+      .steps a::after, .steps a > * { transition: translate .08s; }
       .steps a:hover { filter: brightness(1.05); }
-      .steps a:active { transform: translateY(6px); box-shadow: 0 2px 0 -1px var(--bronze), 0 2px 0 3px var(--ink); }
+      .steps a:active::after, .steps a:active > * { translate: 0 5px; }
+      .steps span { position: relative; margin: auto; color: var(--bronze); text-shadow: 0 .07em var(--bronze), 0.13em 0.00em var(--ink), 0.11em 0.14em var(--ink), 0.07em 0.18em var(--ink), 0.00em 0.20em var(--ink), -0.06em 0.18em var(--ink), -0.11em 0.14em var(--ink), -0.13em 0.00em var(--ink), -0.11em -0.06em var(--ink), -0.07em -0.11em var(--ink), -0.00em -0.13em var(--ink), 0.07em -0.11em var(--ink), 0.11em -0.07em var(--ink); rotate: -.5deg; }
+      .steps span::after { content: attr(data-label) / ""; position: absolute; inset: 0; color: transparent; background: linear-gradient(#fffef4 20%, #fff0c0 40%, #fbd06a 49%, #edae34 73%) text; text-shadow: none; }
       .steps .die { flex: none; width: 54px; height: 54px; }
 
       footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; padding: 12px 20px; font-size: 15px; line-height: 1.7; text-align: center; color: var(--paper); background: var(--night); }
 
-      @media (min-width: 901px) and (max-width: 1100px) { .steps a { padding-right: 8px; font-size: 19px; } }
+      @media (min-width: 901px) and (max-width: 1100px) { .steps a { gap: 8px; padding-right: 18px; font-size: 16.5px; } .steps .die { width: 44px; height: 44px; } }
       @media (max-width: 900px) {
         /* Blue sits across the table */
         .stage { min-height: 440px; max-height: none; }
@@ -103,8 +109,8 @@
         .banner { bottom: 14px; padding: 6px 16px 8px; font-size: 20px; }
         .signup { padding: 14px 160px 24px; }
         .signup p { font-size: 14px; }
-        .steps { grid-template-columns: 1fr; gap: 14px; }
-        .steps a { min-height: 58px; font-size: min(5.2vw, 22px); }
+        .steps { grid-template-columns: 1fr; gap: 16px; }
+        .steps a { height: 60px; font-size: min(4.9vw, 20px); }
         .steps .die { width: 44px; height: 44px; }
       }
       @media (max-width: 900px) and (max-height: 700px) { .logo { width: calc(var(--size) * .7); } }
@@ -158,8 +164,8 @@
         <img class="screenshot second" src="screenshot-power-attack.webp" width="348" height="696" alt="Dice Duel on a phone: red's power attack hits for 12" />
         <p>A dice game for Android. 2&nbsp;players, 1&nbsp;device.<br />Testers wanted, in pairs. Use the same Google account for both steps.</p>
         <ol class="steps">
-          <li><a target="_blank" rel="noopener" href="https://groups.google.com/g/veracity-systems"><i data-die="light 1"></i><span>Join the testers</span></a></li>
-          <li><a target="_blank" rel="noopener" href="https://play.google.com/apps/testing/dev.veracitysystems.diceduel"><i data-die="dark 2"></i><span>Get it on Google&nbsp;Play</span></a></li>
+          <li><a target="_blank" rel="noopener" href="https://groups.google.com/g/veracity-systems"><i data-die="light 1"></i><span data-label="Join the testers">Join the testers</span></a></li>
+          <li><a target="_blank" rel="noopener" href="https://play.google.com/apps/testing/dev.veracitysystems.diceduel"><i data-die="dark 2"></i><span data-label="Get it on Google Play">Get it on Google Play</span></a></li>
         </ol>
       </div>
     </main>
