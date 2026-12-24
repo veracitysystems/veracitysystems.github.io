@@ -21,7 +21,7 @@
       @font-face { font-family: Lucky; src: url(luckiest_guy.woff2) format("woff2"); }
 
       * { box-sizing: border-box; }
-      body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; margin: 0; background: #1f2766; color: #111114; font: 700 17px/1.35 system-ui, Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+      body { display: flex; flex-direction: column; min-height: 100dvh; margin: 0; background: #1f2766; color: #111114; font: 700 17px/1.35 system-ui, Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
       h1, p, ol { margin: 0; padding: 0; font-weight: inherit; }
       ol { list-style: none; }
       a { color: inherit; }
@@ -117,7 +117,14 @@
         .steps a { font-size: min(6vw, 25px); }
         footer { padding: 16px 20px; }
       }
-      @media (min-width: 600px) and (max-width: 900px) { .cover { padding-top: 40px; } }
+      @media (min-width: 600px) and (max-width: 900px) { .cover { padding-block: 22px 26px; } }
+      @media (min-width: 600px) { footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; padding: 10px 20px; } }
+      @media (min-width: 901px) and (max-height: 760px) {
+        .cover { padding: 12px 28px 22px; }
+        .logo { font-size: 190px; }
+        .signup { padding-top: 16px; }
+        .kit { margin-top: 20px; }
+      }
       @media (max-width: 480px) { footer span { display: block; } }
       @media (max-width: 379px) {
         .steps a { gap: 9px; font-size: 5.8vw; }
